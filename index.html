@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coffee Shop Analytics Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-light">
+
+<div class="container my-4">
+  <h1 class="text-center mb-4">Coffee Shop Analytics Dashboard</h1>
+
+  <!-- ROW 1 -->
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h5 class="text-center">Daily Sales Revenue</h5>
+      <canvas id="salesChart"></canvas>
+    </div>
+    <div class="col-md-4">
+      <h5 class="text-center">Payment Methods</h5>
+      <canvas id="paymentChart"></canvas>
+    </div>
+  </div>
+
+  <!-- ROW 2 -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <h5 class="text-center">Drinks Sold by Category</h5>
+      <canvas id="drinkChart"></canvas>
+    </div>
+    <div class="col-md-6">
+      <h5 class="text-center">Hourly Customer Traffic</h5>
+      <canvas id="trafficChart"></canvas>
+    </div>
+  </div>
+
+  <!-- ROW 3 -->
+  <div class="row">
+    <div class="col-md-12">
+      <h5 class="text-center">Customer Satisfaction Ratings</h5>
+      <canvas id="ratingChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Synthetic Data (Simulated Data Getter) =====
+
+// Daily Sales
+const salesDays = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const salesRevenue = [1200,1350,1420,1500,2100,2600,2300];
+
+// Payment Methods
+const paymentLabels = ["Credit Card","Cash","Mobile Pay"];
+const paymentUsage = [65,20,15];
+
+// Drink Categories
+const drinkLabels = ["Espresso","Latte","Cold Brew","Tea","Pastries"];
+const drinkSales = [320,450,280,190,360];
+
+// Hourly Traffic
+const trafficHours = ["6am","7am","8am","9am","10am","11am","12pm","1pm","2pm","3pm"];
+const trafficCounts = [20,55,90,70,60,80,110,95,75,60];
+
+// Customer Ratings
+const ratingLabels = ["1","2","3","4","5"];
+const ratingCounts = [5,10,25,40,70];
+
+// ===== Charts =====
+
+// Line Chart
+new Chart(document.getElementById("salesChart"), {
+  type: "line",
+  data: {
+    labels: salesDays,
+    datasets: [{
+      label: "Revenue ($)",
+      data: salesRevenue
+    }]
+  }
+});
+
+// Pie Chart
+new Chart(document.getElementById("paymentChart"), {
+  type: "pie",
+  data: {
+    labels: paymentLabels,
+    datasets: [{
+      data: paymentUsage
+    }]
+  }
+});
+
+// Bar Chart
+new Chart(document.getElementById("drinkChart"), {
+  type: "bar",
+  data: {
+    labels: drinkLabels,
+    datasets: [{
+      label: "Items Sold",
+      data: drinkSales
+    }]
+  }
+});
+
+// Radar Chart
+new Chart(document.getElementById("trafficChart"), {
+  type: "radar",
+  data: {
+    labels: trafficHours,
+    datasets: [{
+      label: "Customers",
+      data: trafficCounts
+    }]
+  }
+});
+
+// Doughnut Chart
+new Chart(document.getElementById("ratingChart"), {
+  type: "doughnut",
+  data: {
+    labels: ratingLabels,
+    datasets: [{
+      data: ratingCounts
+    }]
+  }
+});
+</script>
+
+</body>
+</html>
