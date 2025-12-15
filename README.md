@@ -37,3 +37,5 @@ The data is simulated and represented in CSV format for documentation purposes.
 
 ## How to Run
 Open `index.html` in a web browser to view the dashboard.
+https://youtu.be/PmUCBKDIjWs\
+
